@@ -1,17 +1,8 @@
-/*
-  Device:         Trance PIXEL-LED Prototype
-  Board:          ESP32C3 Dev Module
-  Board Library:  esp32 v3.0.4
-  Dependencies:   trance v0.0.3, ArtNet v0.9.2, FastLED v3.10.3, IRremote v4.5.0
-  Author:         Samuel Hafen
-*/
 
 #include <Arduino.h>
 #include <Trance.h>
 #include <FastLED.h>
 #include <IRremote.hpp>
-
-
 
 // Prototype because compiler sad
 void callback(uint8_t test[]);

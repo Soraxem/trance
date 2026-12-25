@@ -1,3 +1,6 @@
+
+#include <Trance.h>
+
 namespace Mode {
   enum Mode {
     // Default trance behavior
@@ -91,7 +94,7 @@ namespace Remote {
 void handle_infrared() {
   if (IrReceiver.decode()) {
     Serial.print("Got Infrared! command: ");
-    Serial.println(IrReceiver.decodedIRData.address);
+    Serial.println(IrReceiver.decodedIRData.command);
 
     bool repeat = IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT;
 
@@ -100,10 +103,12 @@ void handle_infrared() {
         // --- Mode Buttons ---
         case Remote::PALETTE:
           mode = Mode::PALETTE;
+          Trance.pause();
           break;
 
         case Remote::SETTINGS:
           mode = Mode::PROGRAM;
+          Trance.pause();
           break;
 
         case Remote::SWITCH_DIR:
@@ -113,6 +118,7 @@ void handle_infrared() {
             leds[i] = CRGB::Black;
           }
           // Reset Brightness
+          Trance.resume();
           FastLED.setBrightness(255);
           break;
 
@@ -200,7 +206,7 @@ void handle_infrared() {
         case Remote::ORANGE:
           switch (mode) {
             case Mode::PALETTE:
-              palette_color = CRGB::Orange;
+              palette_color = CRGB::OrangeRed;
               break;
             case Mode::PROGRAM:
               Program::current = Program::PULSE;
@@ -211,7 +217,7 @@ void handle_infrared() {
         case Remote::YELLOW:
           switch (mode) {
             case Mode::PALETTE:
-              palette_color = CRGB::Yellow;
+              palette_color = CRGB::Orange;
               break;
           }
           break;
