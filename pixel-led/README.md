@@ -1,10 +1,12 @@
 # Trance PIXEL-LED
 
-
-
 ## Overview
 
 Pixel LED is simply a Trance model that can control a spi led strip. It is designed to be directly plugged into a wall charger. It features an infrared sensor so it could be integrated with infrared remote controls.
+
+It is designed as a controller replacement for a Chinese Stringlight type. The Stringlights are awesome, but the shipped controller is of a bad quality.
+
+![pixel-led-stringlight.jpg](pixel-led-stringlight.jpg)
 
 ## Sponsorship
 
@@ -20,6 +22,12 @@ There are firmware versions with and without the infrared Remote.
 
 ## Firmware
 
-The firmware is dependant on multible Librarys, wich are mentioned at the beginning of the firmware source file. Make sure to install the correct versions of these librarys. It also depends on the Trance library, wich is not Published in the Library Manager. To install this library, download the right version from github and put it into your arduino library Folder.
+The firmware is built with PlatformIO, this handles all dependencies automatically.
 
-For flashing press the button on the device and plug the USB plug into the computer while keeping the button pressed. By this the microcontroller connects to the computer and expexts a software to be flashed. In arduino select the correct port and configuration, then upload the firmware.
+For flashing press the button on the device and plug the USB plug into the computer while keeping the button pressed. By this the microcontroller connects to the computer and expexts a software to be flashed.
+
+## Housing
+
+The housing features a stress relief. The file housing/housing.3mf has case as well as the lid of the case for 3D Printing. It is designed for a 0.4 Nozzle and 0.2 Layer height.
+
+![pixel-led-case.jpg](pixel-led-case.jpg)
